@@ -9,6 +9,7 @@ import { CartPage } from './pages/CartPage'
 import { ItemPage } from './pages/ItemPage'
 import { MenuPage } from './pages/MenuPage'
 import { OrderPage } from './pages/OrderPage'
+import { OrdersPage } from './pages/OrdersPage'
 import type { User } from './types'
 
 interface MeResponse {
@@ -38,15 +39,6 @@ function AdminRoute() {
 	const user = useAuth()
 	if (!user.isAdmin) return <Navigate to='/' replace />
 	return <Outlet />
-}
-
-function OrdersStub() {
-	return (
-		<>
-			<h1>Мои заказы</h1>
-			<p className='hint'>Список заказов появится на этапе 9.</p>
-		</>
-	)
 }
 
 function AdminStub() {
@@ -108,7 +100,7 @@ function App() {
 					<Routes>
 						<Route element={<MainLayout />}>
 							<Route path='/' element={<MenuPage />} />
-							<Route path='/orders' element={<OrdersStub />} />
+							<Route path='/orders' element={<OrdersPage />} />
 							<Route element={<AdminRoute />}>
 								<Route path='/admin' element={<AdminStub />} />
 							</Route>

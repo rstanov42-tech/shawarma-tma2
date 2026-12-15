@@ -1,7 +1,7 @@
 import { authenticate } from '../../server/auth.js'
 import { sql } from '../../server/db.js'
 import { HttpError, readJson, withError } from '../../server/http.js'
-import { loadOrder } from '../../server/orders.js'
+import { listOrders, loadOrder } from '../../server/orders.js'
 import type { DeliveryType } from '../../server/orders.js'
 
 interface RequestedItem {
@@ -192,4 +192,23 @@ export const POST = withError(async req => {
 	if (!order) throw new Error('Не удалось загрузить созданный заказ')
 
 	return Response.json({ order }, { status: 201 })
+})
+export const GET = withError(async req => {
+	const user = authenticate(req)
+	const url = new URL(req.url)
+	const scope = url.searchParams.get('scope') ?? 'my'
+
+	if (scope !== 'my' && scope !== 'all') {
+		throw new HttpError(400, 'Неизвестный scope')
+	}
+	if (scope === 'all' && !user.isAdmin) {
+		throw new HttpError(403, 'Доступ только для оператора')
+	}
+
+	const orders = await listOrders(
+		scope === 'all' ? null : user.id,
+		scope === 'all' ? 100 : 50,
+	)
+
+	return Response.json({ orders })
 })

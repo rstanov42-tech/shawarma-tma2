@@ -13,3 +13,25 @@ export function authHeader(): string | null {
 	}
 	return null
 }
+
+export function hapticImpact(
+	style: 'light' | 'medium' | 'heavy' | 'rigid' | 'soft' = 'light',
+): void {
+	if (!inTelegram) return
+	try {
+		tg.HapticFeedback.impactOccurred(style)
+	} catch {
+		// старые версии Telegram не поддерживают
+	}
+}
+
+export function hapticNotify(
+	type: 'error' | 'success' | 'warning' = 'success',
+): void {
+	if (!inTelegram) return
+	try {
+		tg.HapticFeedback.notificationOccurred(type)
+	} catch {
+		// старые версии Telegram не поддерживают
+	}
+}

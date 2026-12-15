@@ -58,3 +58,33 @@ textarea,
 select {
 	font: inherit;
 }
+
+.mock-main-button-wrap {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+	background: var(--bg);
+	border-top: 1px solid var(--border);
+	display: flex;
+	justify-content: center;
+	z-index: 30;
+}
+
+.mock-main-button {
+	width: 100%;
+	max-width: 536px;
+	border: none;
+	border-radius: 12px;
+	padding: 14px 16px;
+	font-size: 16px;
+	font-weight: 600;
+	background: var(--accent);
+	color: var(--accent-text);
+	cursor: pointer;
+}
+
+.mock-main-button:disabled {
+	opacity: 0.5;
+}

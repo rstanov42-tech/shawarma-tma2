@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
-import { inTelegram, initTelegramApp } from './telegram'
+import { inTelegram, tg } from './telegram'
 
 async function start() {
 	if (import.meta.env.DEV && !inTelegram) {
@@ -10,7 +10,8 @@ async function start() {
 		setupMock()
 	}
 
-	initTelegramApp()
+	tg.ready()
+	tg.expand()
 
 	createRoot(document.getElementById('root')!).render(
 		<StrictMode>

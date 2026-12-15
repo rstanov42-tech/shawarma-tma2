@@ -2,11 +2,6 @@ export const tg = window.Telegram.WebApp
 
 export const inTelegram = tg.initData !== ''
 
-export function initTelegramApp(): void {
-	tg.ready()
-	tg.expand()
-}
-
 export const devMock: { user: { id: number; first_name: string } | null } = {
 	user: null,
 }

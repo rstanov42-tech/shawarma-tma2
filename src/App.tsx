@@ -8,6 +8,7 @@ import { CartProvider } from './context/CartContext'
 import { CartPage } from './pages/CartPage'
 import { ItemPage } from './pages/ItemPage'
 import { MenuPage } from './pages/MenuPage'
+import { OrderPage } from './pages/OrderPage'
 import type { User } from './types'
 
 interface MeResponse {
@@ -115,6 +116,7 @@ function App() {
 						<Route element={<InnerLayout />}>
 							<Route path='/item/:id' element={<ItemPage />} />
 							<Route path='/cart' element={<CartPage />} />
+							<Route path='/orders/:id' element={<OrderPage />} />
 						</Route>
 						<Route path='*' element={<Navigate to='/' replace />} />
 					</Routes>

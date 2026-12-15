@@ -504,3 +504,145 @@ select {
 .mock-main-button:disabled {
 	opacity: 0.5;
 }
+
+/* Форма оформления заказа */
+
+.checkout {
+	margin-top: 16px;
+}
+
+.field {
+	margin-bottom: 12px;
+}
+
+.field-label {
+	display: block;
+	font-size: 13px;
+	color: var(--hint);
+	margin-bottom: 4px;
+}
+
+.input,
+.textarea {
+	width: 100%;
+	font-size: 16px;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	background: var(--card);
+	color: var(--text);
+	padding: 10px 12px;
+	outline: none;
+}
+
+.input:focus,
+.textarea:focus {
+	border-color: var(--accent);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+	color: var(--hint);
+}
+
+.textarea {
+	resize: vertical;
+	min-height: 64px;
+}
+
+.input:disabled,
+.textarea:disabled,
+.segment:disabled,
+.phone-btn:disabled,
+.remove-btn:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+.phone-row {
+	display: flex;
+	gap: 8px;
+}
+
+.phone-row .input {
+	flex: 1;
+	min-width: 0;
+}
+
+.phone-btn {
+	white-space: nowrap;
+	padding: 10px 12px;
+}
+
+.segmented {
+	display: flex;
+	gap: 6px;
+}
+
+.segment {
+	flex: 1;
+	padding: 10px 12px;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	background: var(--card);
+	color: var(--text);
+	cursor: pointer;
+}
+
+.segment.active {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--accent-text);
+}
+
+.form-error {
+	color: var(--danger);
+	margin: 8px 0 0;
+}
+
+/* Экран заказа */
+
+.order-card {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 12px 14px;
+	border: 1px solid var(--border);
+	border-radius: 14px;
+	margin-bottom: 12px;
+}
+
+.order-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 12px;
+	font-size: 14px;
+}
+
+.order-label {
+	color: var(--hint);
+}
+
+.order-row > :last-child {
+	text-align: right;
+	overflow-wrap: anywhere;
+}
+
+.order-total {
+	padding-top: 8px;
+	border-top: 1px solid var(--border);
+	font-size: 16px;
+}
+
+.order-actions {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.order-actions a {
+	flex: 1;
+	display: flex;
+	justify-content: center;
+	text-decoration: none;
+}

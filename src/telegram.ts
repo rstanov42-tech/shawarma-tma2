@@ -35,3 +35,39 @@ export function hapticNotify(
 		// старые версии Telegram не поддерживают
 	}
 }
+
+/** Открывает запрос контакта в Telegram. Возвращает телефон или null. */
+export function requestContactPhone(): Promise<string | null> {
+	if (!inTelegram) return Promise.resolve(null)
+	return new Promise(resolve => {
+		try {
+			tg.requestContact((success, response) => {
+				if (!success || response.status !== 'sent') {
+					resolve(null)
+					return
+				}
+				resolve(response.responseUnsafe.contact.phone_number || null)
+			})
+		} catch {
+			resolve(null)
+		}
+	})
+}
+
+export function requestWriteAccess(): Promise<boolean> {
+	if (!inTelegram) return Promise.resolve(false)
+	return new Promise(resolve => {
+		try {
+			tg.requestWriteAccess(success => resolve(success))
+		} catch {
+			resolve(false)
+		}
+	})
+}
+
+export function showConfirm(message: string): Promise<boolean> {
+	if (!inTelegram) return Promise.resolve(window.confirm(message))
+	return new Promise(resolve => {
+		tg.showConfirm(message, confirmed => resolve(confirmed))
+	})
+}

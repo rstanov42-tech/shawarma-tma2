@@ -5,6 +5,8 @@ import { AuthContext, useAuth } from './auth'
 import { ErrorScreen, Loading } from './components/LoadState'
 import { Tabs } from './components/Tabs'
 import { CartProvider } from './context/CartContext'
+import { AdminMenuPage } from './pages/AdminMenuPage'
+import { AdminPage } from './pages/AdminPage'
 import { CartPage } from './pages/CartPage'
 import { ItemPage } from './pages/ItemPage'
 import { MenuPage } from './pages/MenuPage'
@@ -39,15 +41,6 @@ function AdminRoute() {
 	const user = useAuth()
 	if (!user.isAdmin) return <Navigate to='/' replace />
 	return <Outlet />
-}
-
-function AdminStub() {
-	return (
-		<>
-			<h1>Оператор</h1>
-			<p className='hint'>Панель оператора появится на этапе 10.</p>
-		</>
-	)
 }
 
 function App() {
@@ -102,13 +95,16 @@ function App() {
 							<Route path='/' element={<MenuPage />} />
 							<Route path='/orders' element={<OrdersPage />} />
 							<Route element={<AdminRoute />}>
-								<Route path='/admin' element={<AdminStub />} />
+								<Route path='/admin' element={<AdminPage />} />
 							</Route>
 						</Route>
 						<Route element={<InnerLayout />}>
 							<Route path='/item/:id' element={<ItemPage />} />
 							<Route path='/cart' element={<CartPage />} />
 							<Route path='/orders/:id' element={<OrderPage />} />
+							<Route element={<AdminRoute />}>
+								<Route path='/admin/menu' element={<AdminMenuPage />} />
+							</Route>
 						</Route>
 						<Route path='*' element={<Navigate to='/' replace />} />
 					</Routes>

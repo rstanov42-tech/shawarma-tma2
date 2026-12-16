@@ -183,3 +183,69 @@ export async function listOrders(
 		return { ...base, items: items.get(base.id) ?? [] }
 	})
 }
+export function statusLabel(
+	status: OrderStatus,
+	deliveryType?: DeliveryType,
+): string {
+	switch (status) {
+		case 'new':
+			return 'Новый'
+		case 'accepted':
+			return 'Принят'
+		case 'cooking':
+			return 'Готовится'
+		case 'delivering':
+			return deliveryType === 'pickup' ? 'Готов к выдаче' : 'В пути'
+		case 'done':
+			return deliveryType === 'pickup' ? 'Выдан' : 'Доставлен'
+		case 'cancelled':
+			return 'Отменён'
+	}
+}
+
+export function nextStatus(status: OrderStatus): OrderStatus | null {
+	switch (status) {
+		case 'new':
+			return 'accepted'
+		case 'accepted':
+			return 'cooking'
+		case 'cooking':
+			return 'delivering'
+		case 'delivering':
+			return 'done'
+		default:
+			return null
+	}
+}
+
+function formatRub(value: number): string {
+	return `${value.toLocaleString('ru-RU')} ₽`
+}
+
+export function newOrderText(order: OrderDto): string {
+	const parts = [
+		`🍔 Новый заказ №${order.id}`,
+		'',
+		`Клиент: ${order.customerName}`,
+		`Телефон: ${order.phone}`,
+		order.deliveryType === 'delivery'
+			? `Доставка: ${order.address ?? '—'}`
+			: 'Самовывоз',
+	]
+
+	if (order.comment) parts.push(`Комментарий: ${order.comment}`)
+
+	parts.push('', 'Состав:')
+	for (const item of order.items) {
+		parts.push(
+			`• ${item.name} × ${item.qty} — ${formatRub(item.price * item.qty)}`,
+		)
+	}
+	parts.push('', `Итого: ${formatRub(order.total)}`)
+
+	return parts.join('\n')
+}
+
+export function statusChangedText(order: OrderDto): string {
+	return `Заказ №${order.id}: ${statusLabel(order.status, order.deliveryType)}`
+}

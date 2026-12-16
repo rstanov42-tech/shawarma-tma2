@@ -748,3 +748,178 @@ select {
 	opacity: 0.5;
 	cursor: default;
 }
+
+/* Кнопки действий */
+
+.primary-btn {
+	border: none;
+	border-radius: 10px;
+	padding: 10px 16px;
+	background: var(--accent);
+	color: var(--accent-text);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.primary-btn:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+.secondary-btn {
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* Панель оператора */
+
+.filters {
+	display: flex;
+	gap: 6px;
+	overflow-x: auto;
+	padding-bottom: 4px;
+	margin-bottom: 14px;
+	-webkit-overflow-scrolling: touch;
+}
+
+.filter-chip {
+	flex: 0 0 auto;
+	padding: 6px 12px;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	background: var(--card);
+	color: var(--text);
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.filter-chip.active {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--accent-text);
+}
+
+.admin-list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.admin-order {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 12px 14px;
+	border: 1px solid var(--border);
+	border-radius: 14px;
+}
+
+.admin-order-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.admin-meta {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px 12px;
+	font-size: 14px;
+}
+
+.admin-wide {
+	grid-column: 1 / -1;
+}
+
+.admin-items {
+	list-style: none;
+	margin: 0;
+	padding: 8px 0 0;
+	border-top: 1px solid var(--border);
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 14px;
+}
+
+.admin-items li {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.admin-order-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding-top: 8px;
+	border-top: 1px solid var(--border);
+}
+
+/* Редактор меню */
+
+.admin-back-link {
+	margin-bottom: 12px;
+}
+
+.admin-back-link a {
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.admin-section {
+	margin-top: 20px;
+}
+
+.editors {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.editor-card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 12px 14px;
+	border: 1px solid var(--border);
+	border-radius: 14px;
+}
+
+.editor-title {
+	font-weight: 600;
+}
+
+.editor-grid {
+	width: 100%;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px 10px;
+}
+
+.editor-grid .field {
+	margin-bottom: 0;
+}
+
+.editor-wide {
+	grid-column: 1 / -1;
+}
+
+.checkbox-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+.checkbox-row input {
+	width: 18px;
+	height: 18px;
+	accent-color: var(--accent);
+}

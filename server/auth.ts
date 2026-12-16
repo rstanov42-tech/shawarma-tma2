@@ -20,7 +20,7 @@ export function mockAuthAllowed(req: Request): boolean {
 	)
 }
 
-function adminIds(): number[] {
+export function adminIds(): number[] {
 	return (process.env.ADMIN_IDS ?? '')
 		.split(',')
 		.map(part => part.trim())

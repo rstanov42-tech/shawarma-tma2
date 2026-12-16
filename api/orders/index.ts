@@ -3,6 +3,7 @@ import { sql } from '../../server/db.js'
 import { HttpError, readJson, withError } from '../../server/http.js'
 import { listOrders, loadOrder } from '../../server/orders.js'
 import type { DeliveryType } from '../../server/orders.js'
+import { notifyNewOrder } from '../../server/telegram.js'
 
 interface RequestedItem {
 	itemId: number
@@ -190,6 +191,8 @@ export const POST = withError(async req => {
 
 	const order = await loadOrder(orderId)
 	if (!order) throw new Error('Не удалось загрузить созданный заказ')
+
+	await notifyNewOrder(order)
 
 	return Response.json({ order }, { status: 201 })
 })
